@@ -1,7 +1,7 @@
 pandas
 numpy
 scikit-learn
-openai
+openai==0.28
 pymongo
 python-dotenv
 flask

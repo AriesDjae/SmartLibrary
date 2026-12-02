@@ -206,9 +206,9 @@ class BookAIService:
         return list(self._conversation_histories.get(user_id, deque()))
     
     def _add_to_conversation_history(self, user_id: str, role: str, content: str):
-        """Menambahkan pesan ke riwayat percakapan (max 10 pesan)"""
+        """Menambahkan pesan ke riwayat percakapan (max 20 pesan)"""
         if user_id not in self._conversation_histories:
-            self._conversation_histories[user_id] = deque(maxlen=10)
+            self._conversation_histories[user_id] = deque(maxlen=20)
         self._conversation_histories[user_id].append({
             "role": role,
             "content": content
@@ -311,7 +311,7 @@ Saya melihat Anda sangat menyukai fiksi ilmiah dengan rating tinggi untuk buku t
             response = openai.ChatCompletion.create(
                 model="gpt-4",
                 messages=messages_with_negative,
-                temperature=0.7,
+                temperature=0.5,
                 max_tokens=800,
                 presence_penalty=0.1,  # Mendorong variasi dalam respons
                 frequency_penalty=0.1   # Mengurangi repetisi
